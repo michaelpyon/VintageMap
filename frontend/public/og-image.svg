@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a0d1f"/>
+      <stop offset="0.55" stop-color="#5c132e"/>
+      <stop offset="1" stop-color="#2a0915"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.78" cy="0.32" r="0.6">
+      <stop offset="0" stop-color="#7a1d3f" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#7a1d3f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9b1c3c"/>
+      <stop offset="1" stop-color="#5e0f24"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+
+  <!-- wine glass -->
+  <g transform="translate(905 165)">
+    <path d="M0 0 H230 C220 130 175 200 115 205 C55 200 10 130 0 0 Z" fill="url(#wine)" stroke="#e8c46a" stroke-width="3" opacity="0.95"/>
+    <ellipse cx="115" cy="6" rx="115" ry="20" fill="#7a1631" stroke="#e8c46a" stroke-width="3"/>
+    <rect x="109" y="205" width="12" height="150" fill="#e8c46a" opacity="0.85"/>
+    <rect x="40" y="358" width="150" height="12" rx="6" fill="#e8c46a" opacity="0.85"/>
+  </g>
+
+  <!-- gold rule -->
+  <rect x="90" y="232" width="120" height="6" rx="3" fill="#e8c46a"/>
+
+  <text x="88" y="190" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="54" fill="#e8c46a" letter-spacing="6">A WINE VINTAGE EXPLORER</text>
+  <text x="84" y="350" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-weight="600" font-size="148" fill="#fdf3e3">VintageMap</text>
+  <text x="90" y="430" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="48" fill="#f1d9bf">See wine region quality for any year</text>
+
+  <text x="90" y="560" font-family="Newsreader, Georgia, serif" font-size="34" fill="#cf9aa6">vintage-map.vercel.app</text>
+</svg>
