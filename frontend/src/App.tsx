@@ -234,7 +234,7 @@ function App() {
         </div>
       )}
 
-      {/* Results — side by side map + info when active, placeholder when idle */}
+      {/* Results, side by side map plus info when active, placeholder when idle */}
       {(geojson || loading) ? (
         <div className="results-layout">
           {/* Left: Map */}
@@ -400,7 +400,20 @@ function App() {
           {/* Featured regions preview */}
           <div className="placeholder-top">
             <p className="placeholder-label">Featured Regions</p>
-            <p className="placeholder-scale-note">Scores on a 100-point scale · 90+ Outstanding · 80–89 Excellent</p>
+            <p className="placeholder-scale-note">Scores on a 100-point scale · 90+ Outstanding · 80 to 89 Excellent</p>
+            <details className="scale-explainer">
+              <summary>How are these scores decided?</summary>
+              <p>
+                Each region and vintage gets a single 0 to 100 quality score
+                drawn from published vintage charts and critic consensus, not
+                a tasting we ran ourselves. Sources include Berry Bros and
+                Rudd, Jeb Dunnuck, and Wine Spectator, blended with manual
+                curation. A score reflects how the growing season went for that
+                region in that year, so a 96 means a benchmark vintage and a 78
+                means a difficult one. Region boundaries on the map are
+                approximate.
+              </p>
+            </details>
             <div className="featured-regions-grid">
               {FEATURED_REGIONS.map((r, i) => (
                 <button

@@ -247,7 +247,7 @@ button.featured-region-card {
 .featured-region-card:nth-child(5) { --shimmer-delay: 4; }
 .featured-region-card:nth-child(6) { --shimmer-delay: 5; }
 
-/* Wine type color coding — left border */
+/* Wine type color coding, left border */
 .wine-type-red    { border-left-color: var(--wine-red); }
 .wine-type-white  { border-left-color: var(--wine-white); }
 .wine-type-rosé   { border-left-color: var(--wine-rose); }
@@ -302,8 +302,55 @@ button.featured-region-card {
   text-align: center;
   font-size: 0.72rem;
   color: var(--stone-500);
-  margin: -0.5rem 0 1rem;
+  margin: -0.5rem 0 0.5rem;
   letter-spacing: 0.02em;
+}
+
+/* "How scores work" inline explainer */
+.scale-explainer {
+  max-width: 30rem;
+  margin: 0 auto 1.25rem;
+  font-size: 0.78rem;
+  color: var(--on-surface-variant);
+}
+
+.scale-explainer summary {
+  text-align: center;
+  cursor: pointer;
+  color: var(--gold-dim);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  list-style: none;
+  padding: 0.25rem 0;
+  transition: color 160ms ease;
+}
+
+.scale-explainer summary::-webkit-details-marker {
+  display: none;
+}
+
+.scale-explainer summary:hover {
+  color: var(--gold);
+}
+
+.scale-explainer summary:focus-visible {
+  outline: 2px solid var(--gold-dim);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.scale-explainer[open] summary {
+  margin-bottom: 0.5rem;
+}
+
+.scale-explainer p {
+  background: var(--surface-low);
+  border: 1px solid var(--surface-container);
+  border-radius: 8px;
+  padding: 0.75rem 0.9rem;
+  line-height: 1.55;
+  text-align: left;
+  margin: 0;
 }
 
 /* Wine type legend row */

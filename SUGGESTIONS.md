@@ -5,6 +5,24 @@ fetch error and shipped honest error copy, OG card, and metadata. This pass
 confirms data honesty in HEAD, flags the still-pending deploy, and lands one
 safe additive win.
 
+## Shipped wave 2 (2026-05-30)
+
+- "How scores work" inline explainer near the featured-regions scale note
+  (`frontend/src/App.tsx`, `frontend/src/App.css`). A native details/summary
+  block, no extra JS, explains the 0 to 100 scale is drawn from published
+  vintage charts and critic consensus (Berry Bros and Rudd, Jeb Dunnuck, Wine
+  Spectator) plus manual curation, not a tasting we ran. Helps a first-time
+  r/wine visitor trust the numbers before they screenshot and share. This is
+  plan item 7. Also fixed an en dash in the scale note to "80 to 89".
+- Replaced the boilerplate Vite template `frontend/README.md` with a real
+  one-screen quickstart matching root `CLAUDE.md`. Helps the self-hosting
+  evangelist who arrives via the GitHub recovery link. This is plan item 2.
+- Verified in HEAD: the og:image is a real committed 1200x630 PNG and all
+  meta canonical/og:url point at vintage-map.vercel.app. The live 404 on
+  /og-image.png and the stale og-image.svg reference in live HTML are purely
+  the pending-redeploy mismatch noted below, HEAD is already correct, so no
+  canonical/host/image change was needed.
+
 ## The evangelist
 
 A wine-curious data nerd who lives in r/wine and r/dataisbeautiful, the kind of
@@ -70,9 +88,9 @@ Deploy required. NOT done in this pass per the no-deploy guardrail.
    the pending redeploy.
 2. Replace the boilerplate `frontend/README.md` (still the Vite template) with a
    real one-screen quickstart matching root `CLAUDE.md`. Helps the self-hosting
-   evangelist. Effort S. No deploy needed.
+   evangelist. Effort S. No deploy needed. DONE wave 2.
 3. Commit the uncommitted `vercel.json` and `.gitignore` change so the repo
-   state is clean and reproducible. Effort S. No deploy needed.
+   state is clean and reproducible. Effort S. No deploy needed. DONE prior pass.
 
 ### Bigger bets
 
@@ -91,4 +109,4 @@ Deploy required. NOT done in this pass per the no-deploy guardrail.
    redeploy needed.
 7. Add a tiny "how scores work" tooltip near the 100-point scale note so first
    timers trust the numbers. Files: `frontend/src/App.tsx`. Effort S. Deploy to
-   verify.
+   verify. DONE wave 2.
