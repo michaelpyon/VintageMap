@@ -406,6 +406,23 @@ button.featured-region-card {
   font-size: 0.95rem;
 }
 
+.error-banner-help {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: #5f1410;
+  opacity: 0.9;
+}
+
+.error-banner-link {
+  color: #93000a;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.error-banner-link:hover {
+  opacity: 0.8;
+}
+
 /* ── Footer ──────────────────────────────────────── */
 .footer {
   margin-top: auto;

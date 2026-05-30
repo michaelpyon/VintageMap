@@ -217,6 +217,20 @@ function App() {
       {error && (
         <div className="error-banner">
           <p>⚠ {error}</p>
+          {error.includes("backend is not available") && (
+            <p className="error-banner-help">
+              VintageMap is open source. Run the Flask API and React frontend
+              locally in 2 terminals, or self-host with the included Dockerfile.{" "}
+              <a
+                href="https://github.com/michaelpyon/VintageMap"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="error-banner-link"
+              >
+                View setup instructions on GitHub
+              </a>
+            </p>
+          )}
         </div>
       )}
 

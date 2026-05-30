@@ -14,3 +14,4 @@ frontend/dist/
 .idea/
 *.swp
 .DS_Store
+.vercel
