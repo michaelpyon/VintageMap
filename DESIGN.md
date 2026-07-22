@@ -1,5 +1,14 @@
 # DESIGN.md, VintageMap (source of truth for the AAA relaunch build)
 
+## AAA relaunch implementation note, 2026-07-22
+
+The production dependency decision is resolved. The frontend now prefers the
+existing Flask endpoints and falls back to 54 API-compatible static year
+snapshots generated from the same curated data and recommendation logic. The
+stable Vercel deploy is therefore functional without a separate Railway host.
+The Flask app, Dockerfile, and Railway config stay in the repo for local or
+future hosted-API use.
+
 Preserve the core concept and name: VintageMap, enter a meaningful year (1970 to 2023), see a world map of wine-region vintage quality, get a specific recommendation. React 19 + Vite frontend in `frontend/`, Flask API in `backend/` (Dockerfile + railway.json exist). Do not re-architect; polish and complete.
 
 ## Layout / IA intent
@@ -50,7 +59,7 @@ Mobile first: 1 column, map at least 60vh, sticky year input on scroll is accept
 ## Data honesty (mandatory disclosure check)
 
 - The data claim is TRUE in substance: `backend/data/vintage/vintage_data.json` is real curated reference scores for 20 regions, sourced from published vintage charts and critic consensus (Berry Bros & Rudd, Jeb Dunnuck, Wine Spectator) plus manual curation. No fabricated scores, no fake "live" claims. Keep the "How scores work" explainer and the "sourced from public reviews and expert consensus; boundaries are approximate" footer exactly this honest
-- **The live product claim is currently FALSE end to end**: vintage-map.vercel.app serves the frontend but every /api route 404s (verified 2026-07-08, `GET /api/vintage/1990` returns NOT_FOUND) because the Flask backend was never deployed. The single non-negotiable for relaunch: the API must be live (Railway deploy of the existing Dockerfile, or bundle the vintage JSON into the frontend as a static fallback so the core loop works with zero backend). Do NOT post to X while the first click dies
+- **The former live-product blocker is fixed in the relaunch build**: `/api` may still return 404 on the static Vercel host, but the client now loads the matching bundled year snapshot. The core loop no longer depends on Railway or another API host.
 - Also note: repo HEAD is ~5 commits ahead of the live Vercel build (honest-error copy, share polish, OG PNG); a frontend redeploy is required just to publish already-committed fixes. Deploys are Michael's call, not this agent's
 - Disclose the data snapshot vintage: scores were last curated 2026-02-17 (build-time constant). A small "scores curated Feb 2026" line in the footer keeps the r/wine crowd's trust
 

@@ -1,4 +1,4 @@
-import { useState, useEffect, useImperativeHandle, forwardRef } from "react";
+import { useState, useImperativeHandle, forwardRef } from "react";
 import type { Significance } from "../../types";
 import "./DateInput.css";
 
@@ -28,7 +28,6 @@ const DateInput = forwardRef<DateInputHandle, Props>(function DateInput({ onSubm
   const [year, setYear] = useState("");
   const [significance, setSignificance] = useState<Significance>("birthday");
   const [yearError, setYearError] = useState("");
-  const [yearHint, setYearHint] = useState("");
 
   useImperativeHandle(ref, () => ({
     setYearAndSubmit(y: number) {
@@ -38,27 +37,14 @@ const DateInput = forwardRef<DateInputHandle, Props>(function DateInput({ onSubm
     },
   }));
 
-  // Live validation + legendary hint
-  useEffect(() => {
-    if (!year) {
-      setYearError("");
-      setYearHint("");
-      return;
-    }
-    const y = parseInt(year, 10);
-    if (isNaN(y)) {
-      setYearError("");
-      setYearHint("");
-      return;
-    }
-    if (year.length >= 4 && (y < 1970 || y > 2023)) {
-      setYearError("Please enter a year between 1970 and 2023");
-      setYearHint("");
-    } else {
-      setYearError("");
-      setYearHint(LEGENDARY_YEARS.has(y) ? "⭐ Legendary vintage" : "");
-    }
-  }, [year]);
+  const parsedYear = parseInt(year, 10);
+  const liveYearError = year.length >= 4 && (parsedYear < 1970 || parsedYear > 2023)
+    ? "Please enter a year between 1970 and 2023"
+    : "";
+  const visibleYearError = yearError || liveYearError;
+  const yearHint = !visibleYearError && LEGENDARY_YEARS.has(parsedYear)
+    ? "A benchmark vintage"
+    : "";
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -75,7 +61,7 @@ const DateInput = forwardRef<DateInputHandle, Props>(function DateInput({ onSubm
     <form className="date-input" onSubmit={handleSubmit}>
       <div className="date-input-row">
         <div className="field">
-          <label htmlFor="year-input">Year <span className="field-hint">(1970 – 2023)</span></label>
+          <label htmlFor="year-input">Year <span className="field-hint">(1970-2023)</span></label>
           <input
             id="year-input"
             type="number"
@@ -83,10 +69,16 @@ const DateInput = forwardRef<DateInputHandle, Props>(function DateInput({ onSubm
             max={2023}
             placeholder="e.g. 1990"
             value={year}
-            onChange={(e) => setYear(e.target.value)}
+            onChange={(e) => {
+              setYear(e.target.value);
+              setYearError("");
+            }}
+            inputMode="numeric"
+            autoComplete="off"
+            aria-describedby={visibleYearError ? "year-error" : undefined}
           />
-          {yearError && <span className="field-error">{yearError}</span>}
-          {!yearError && yearHint && <span className="field-legendary-hint">{yearHint}</span>}
+          {visibleYearError && <span id="year-error" className="field-error">{visibleYearError}</span>}
+          {!visibleYearError && yearHint && <span className="field-legendary-hint">{yearHint}</span>}
         </div>
 
         <div className="field">
@@ -106,7 +98,7 @@ const DateInput = forwardRef<DateInputHandle, Props>(function DateInput({ onSubm
       </div>
 
       <button type="submit" className="submit-btn" disabled={loading}>
-        {loading ? <span className="spinner" /> : "Discover Your Vintage"}
+        {loading ? <span className="spinner" aria-label="Loading vintage" /> : "Show my year"}
       </button>
     </form>
   );

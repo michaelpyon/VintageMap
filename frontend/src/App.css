@@ -8,48 +8,145 @@
 .hero {
   background: var(--page-bg);
   color: var(--primary);
-  padding: 5rem 2rem 0;
-  text-align: center;
+  padding: clamp(2.5rem, 6vw, 5.5rem) clamp(1.25rem, 5vw, 5rem) 0;
   position: relative;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.hero-shell {
+  position: relative;
+  z-index: 1;
+  width: min(1240px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+  column-gap: clamp(3rem, 8vw, 8rem);
+  row-gap: 1.5rem;
+  align-items: center;
 }
 
 .hero-content {
-  position: relative;
-  z-index: 1;
-  max-width: 640px;
-  margin: 0 auto;
-  padding-bottom: 3rem;
+  max-width: 680px;
 }
 
 .hero-badge {
   display: inline-block;
-  font-size: 0.6rem;
+  font-size: 0.7rem;
   font-family: var(--font-body);
-  letter-spacing: 0.3em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--stone-400);
-  margin-bottom: 1.25rem;
-  font-weight: 500;
+  color: var(--secondary);
+  margin-bottom: 1.75rem;
+  font-weight: 600;
 }
 
 .hero-title {
-  font-size: 4.5rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  margin-bottom: 0.75rem;
+  font-size: clamp(3.7rem, 7.2vw, 7.8rem);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  margin-bottom: 1.5rem;
   color: var(--primary);
-  line-height: 1;
+  line-height: 0.88;
+  max-width: 12ch;
+  text-wrap: balance;
 }
 
 .hero-subtitle {
-  font-size: 1.05rem;
-  font-weight: 300;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  font-weight: 400;
   color: var(--on-surface-variant);
-  margin-bottom: 2.5rem;
-  line-height: 1.8;
-  max-width: 480px;
-  margin-left: auto;
-  margin-right: auto;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+  max-width: 52ch;
+}
+
+.hero .date-input,
+.hero .date-input-row {
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.hero .submit-btn {
+  background: var(--primary-container);
+  color: var(--color-on-badge);
+}
+
+.hero-secondary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+  color: var(--stone-500);
+  font-size: 0.72rem;
+}
+
+.hero-aside {
+  position: relative;
+  padding: clamp(2rem, 4vw, 4rem) 0 clamp(2rem, 4vw, 4rem) clamp(2rem, 5vw, 5rem);
+  border-left: 1px solid var(--outline-variant);
+  min-height: 460px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero-aside::before {
+  content: "";
+  position: absolute;
+  width: min(34vw, 430px);
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--secondary) 28%, transparent);
+  border-radius: 50%;
+  right: -22%;
+  top: -4%;
+  pointer-events: none;
+}
+
+.hero-example-label {
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--stone-500);
+}
+
+.hero-example-year {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: clamp(6rem, 12vw, 11rem);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  color: var(--secondary);
+  margin: 1rem 0 1.5rem;
+}
+
+.hero-aside p {
+  max-width: 27ch;
+  font-family: var(--font-heading);
+  font-size: clamp(1.3rem, 2.2vw, 2rem);
+  line-height: 1.18;
+  color: var(--primary);
+}
+
+.hero-quality-ramp {
+  display: grid;
+  grid-template-columns: auto minmax(80px, 1fr) auto;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 2.5rem;
+  font-size: 0.58rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--stone-500);
+}
+
+.hero-ramp-bar {
+  height: 8px;
+  background: linear-gradient(90deg, var(--heatmap-poor), var(--heatmap-good), var(--heatmap-outstanding));
 }
 
 /* Gold line divider at bottom of hero */
@@ -178,10 +275,17 @@
 /* Featured wine region teaser cards */
 .featured-regions-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 0.85rem;
   margin-bottom: 0;
 }
+
+.featured-region-card:nth-child(1),
+.featured-region-card:nth-child(5) { grid-column: span 5; }
+.featured-region-card:nth-child(2),
+.featured-region-card:nth-child(6) { grid-column: span 3; }
+.featured-region-card:nth-child(3),
+.featured-region-card:nth-child(4) { grid-column: span 4; }
 
 .featured-region-card {
   background: var(--page-bg);
@@ -596,17 +700,25 @@ button.featured-region-card {
   padding: 0.5rem 0 1.5rem;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  justify-content: center;
+  justify-content: flex-start;
   flex-wrap: wrap;
+  max-width: 1240px;
+  margin: 0 auto;
 }
 .suggested-vintages::-webkit-scrollbar { display: none; }
+
+.quick-vintages {
+  padding: 1.25rem clamp(1.25rem, 5vw, 5rem) 0;
+  background: var(--surface-low);
+  border-bottom: 1px solid var(--outline-variant);
+}
 
 .vintage-pill {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.1rem;
-  padding: 0.35rem 0.85rem;
+  padding: 0.55rem 0.9rem;
   border: 1px solid var(--outline-variant);
   background: transparent;
   cursor: pointer;
@@ -664,7 +776,7 @@ button.featured-region-card {
 /* ── Surprise Me Button ──────────────────────────── */
 .surprise-btn {
   display: inline-block;
-  margin-top: 0.5rem;
+  margin-top: 0;
   padding: 0.4rem 1.25rem;
   background: none;
   border: 1px solid var(--outline-variant);
@@ -1030,7 +1142,8 @@ button.featured-region-card {
 
 /* ── Side-by-side Results Layout ──────────────────── */
 .results-layout {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 2rem;
   width: 100%;
   max-width: 1400px;
@@ -1040,8 +1153,59 @@ button.featured-region-card {
   box-sizing: border-box;
 }
 
+.result-masthead {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "wordmark verdict url"
+    "year verdict url";
+  align-items: end;
+  gap: 0.4rem 2rem;
+  padding: 1.25rem 0 1.5rem;
+  border-top: 1px solid var(--outline-variant);
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+.result-wordmark {
+  grid-area: wordmark;
+  font-size: 0.62rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--secondary);
+}
+
+.result-year {
+  grid-area: year;
+  font-family: var(--font-heading);
+  font-size: clamp(3.5rem, 7vw, 6.5rem);
+  font-weight: 400;
+  line-height: 0.75;
+  letter-spacing: -0.05em;
+  color: var(--primary);
+}
+
+.result-verdict {
+  grid-area: verdict;
+  align-self: center;
+  max-width: 42ch;
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 2vw, 2rem);
+  line-height: 1.18;
+  color: var(--primary);
+}
+
+.result-url {
+  grid-area: url;
+  align-self: center;
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--stone-500);
+}
+
 .results-left {
-  flex: 0 0 50%;
   min-width: 0;
 }
 
@@ -1058,7 +1222,6 @@ button.featured-region-card {
 }
 
 .results-right {
-  flex: 1;
   min-width: 0;
   overflow-y: auto;
   max-height: 80vh;
@@ -1072,16 +1235,18 @@ button.featured-region-card {
 
 @media (max-width: 900px) {
   .results-layout {
-    flex-direction: column;
+    grid-template-columns: 1fr;
     padding: 1rem;
   }
+  .result-masthead { grid-column: 1; }
   .results-left {
     flex: none;
     width: 100%;
   }
   .results-left .map-section,
   .results-left .skeleton-map {
-    height: 300px;
+    height: 60dvh;
+    min-height: 380px;
   }
   .results-right {
     max-height: none;
@@ -1091,8 +1256,9 @@ button.featured-region-card {
 /* ── Responsive ──────────────────────────────────── */
 @media (max-width: 768px) {
   .featured-regions-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .featured-region-card:nth-child(n) { grid-column: span 1; }
   .how-it-works {
     gap: 0.5rem;
   }
@@ -1100,14 +1266,39 @@ button.featured-region-card {
 
 @media (max-width: 600px) {
   .hero {
-    padding: 3rem 1.5rem 0;
+    padding: 2rem 1.25rem 0;
+    min-height: auto;
+  }
+  .hero-shell {
+    grid-template-columns: 1fr;
+    column-gap: 0;
+    row-gap: 1.5rem;
   }
   .hero-title {
-    font-size: 2.8rem;
+    font-size: clamp(3.5rem, 16vw, 5.2rem);
   }
   .hero-subtitle {
     font-size: 0.95rem;
   }
+  .hero-aside {
+    min-height: 0;
+    padding: 1rem 0 1rem 1.5rem;
+  }
+  .hero-example-year { font-size: 5rem; }
+  .hero-aside::before { right: -30%; }
+  .hero-secondary {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .result-masthead {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "wordmark url"
+      "year year"
+      "verdict verdict";
+    gap: 0.75rem 1rem;
+  }
+  .result-url { justify-self: end; }
   .recommendation-section {
     padding: 2rem 1rem;
   }
@@ -1143,7 +1334,7 @@ button.featured-region-card {
   }
   .map-section {
     min-height: 320px;
-    height: 50vh;
+    height: 60dvh;
   }
 }
 
@@ -1152,7 +1343,7 @@ button.featured-region-card {
     padding: 2rem 1rem 0;
   }
   .hero-title {
-    font-size: 2rem;
+    font-size: 3.4rem;
   }
   .hero-subtitle {
     font-size: 0.9rem;

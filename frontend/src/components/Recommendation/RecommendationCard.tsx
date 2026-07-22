@@ -6,14 +6,13 @@ interface Props {
   year?: number | null;
 }
 
-/** Map wine_style to a food pairing icon */
-function foodPairingIcon(wineStyle: string): string {
+/** Map wine_style to a concise food pairing label */
+function foodPairingLabel(wineStyle: string): string {
   const s = wineStyle.toLowerCase();
   if (s === "white" || s.includes("chardonnay") || s.includes("riesling") ||
-      s.includes("sauvignon blanc") || s.includes("pinot grigio")) return "🐟";
-  if (s === "rosé" || s.includes("rosé") || s.includes("rose")) return "🍓";
-  // Default: bold red
-  return "🥩";
+      s.includes("sauvignon blanc") || s.includes("pinot grigio")) return "Seafood";
+  if (s === "rosé" || s.includes("rosé") || s.includes("rose")) return "Fresh fruit";
+  return "Roasted dishes";
 }
 
 /** Return a CSS class suffix based on wine style */
@@ -26,14 +25,14 @@ function wineTypeClass(wineStyle: string): string {
 }
 
 /** Map drinking_window key → human label + icon */
-function drinkingWindowLabel(dw: string): { label: string; icon: string; cls: string } {
+function drinkingWindowLabel(dw: string): { label: string; cls: string } {
   switch (dw) {
-    case "young": return { label: "Drink Now", icon: "🟢", cls: "dw-young" };
-    case "at_peak": return { label: "At Peak: Drink Now", icon: "⭐", cls: "dw-peak" };
-    case "mature": return { label: "Mature: Still Good", icon: "🍂", cls: "dw-mature" };
-    case "past_peak": return { label: "Past Peak", icon: "⚠️", cls: "dw-past" };
-    case "cellaring": return { label: "Needs Cellaring", icon: "🕐", cls: "dw-cellar" };
-    default: return { label: dw.replace(/_/g, " "), icon: "🍷", cls: "" };
+    case "young": return { label: "Drink now", cls: "dw-young" };
+    case "at_peak": return { label: "At peak: drink now", cls: "dw-peak" };
+    case "mature": return { label: "Mature: still good", cls: "dw-mature" };
+    case "past_peak": return { label: "Past peak", cls: "dw-past" };
+    case "cellaring": return { label: "Needs cellaring", cls: "dw-cellar" };
+    default: return { label: dw.replace(/_/g, " "), cls: "" };
   }
 }
 
@@ -58,7 +57,7 @@ function WineCard({
   index?: number;
 }) {
   const typeClass = wineTypeClass(rec.wine_style);
-  const pairingIcon = foodPairingIcon(rec.wine_style);
+  const pairing = foodPairingLabel(rec.wine_style);
   const staggerDelay = `${index * 80}ms`;
 
   return (
@@ -66,7 +65,7 @@ function WineCard({
       className={`wine-card wine-card-type-${typeClass} ${isPrimary ? "wine-card-primary" : ""}`}
       style={{ animationDelay: staggerDelay } as React.CSSProperties}
     >
-      {/* Vintage year badge — top-right corner */}
+      {/* Vintage year badge in the top-right corner */}
       {year && (
         <div className="vintage-year-badge">{year}</div>
       )}
@@ -77,13 +76,13 @@ function WineCard({
           <span className="wine-card-country">{rec.country}</span>
           <div className="wine-card-meta">
             <span className="wine-card-style">{rec.wine_style}</span>
-            <span className="wine-pairing-icon" title="Food pairing">{pairingIcon}</span>
+            <span className="wine-pairing-icon">Pairs with {pairing}</span>
           </div>
           {rec.drinking_window && (() => {
             const dw = drinkingWindowLabel(rec.drinking_window);
             return (
               <span className={`drinking-window-badge ${dw.cls}`}>
-                {dw.icon} {dw.label}
+                {dw.label}
               </span>
             );
           })()}
@@ -122,14 +121,14 @@ function WineCard({
   );
 }
 
-/** Map quality_tier → human summary + class */
+/** Map quality tier to a human summary and class */
 function qualityTierSummary(tier: string): { label: string; cls: string } {
   switch (tier) {
-    case "outstanding": return { label: "🌟 Outstanding Vintage", cls: "qt-outstanding" };
-    case "excellent":   return { label: "⭐ Excellent Vintage", cls: "qt-excellent" };
-    case "good":        return { label: "✓ Good Vintage", cls: "qt-good" };
-    case "average":     return { label: "○ Average Vintage", cls: "qt-average" };
-    case "poor":        return { label: "↓ Challenging Year", cls: "qt-poor" };
+    case "outstanding": return { label: "Outstanding vintage", cls: "qt-outstanding" };
+    case "excellent":   return { label: "Excellent vintage", cls: "qt-excellent" };
+    case "good":        return { label: "Good vintage", cls: "qt-good" };
+    case "average":     return { label: "Average vintage", cls: "qt-average" };
+    case "poor":        return { label: "Challenging year", cls: "qt-poor" };
     default:            return { label: "", cls: "" };
   }
 }

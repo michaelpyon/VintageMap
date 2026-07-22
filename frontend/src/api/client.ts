@@ -1,4 +1,58 @@
+import type { HarvestReport, RecommendationResponse } from "../types";
+
 const BASE = import.meta.env.VITE_API_URL || "/api";
+
+interface StaticYearPayload {
+  year: number;
+  regions: GeoJSON.FeatureCollection;
+  report: HarvestReport;
+  recommendations: Record<string, RecommendationResponse>;
+}
+
+const staticYearCache = new Map<number, Promise<StaticYearPayload>>();
+
+function abortIfNeeded(signal?: AbortSignal) {
+  if (signal?.aborted) throw new DOMException("Aborted", "AbortError");
+}
+
+function fetchStaticYear(year: number): Promise<StaticYearPayload> {
+  const cached = staticYearCache.get(year);
+  if (cached) return cached;
+
+  const request = fetch(`/data/years/${year}.json`, { cache: "force-cache" })
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error(`Vintage data unavailable: ${response.status} ${response.statusText}`);
+      }
+      return response.json() as Promise<StaticYearPayload>;
+    })
+    .catch((error) => {
+      staticYearCache.delete(year);
+      throw error;
+    });
+  staticYearCache.set(year, request);
+  return request;
+}
+
+async function requestWithFallback<T>(
+  url: string,
+  label: string,
+  year: number,
+  select: (payload: StaticYearPayload) => T,
+  signal?: AbortSignal,
+): Promise<T> {
+  abortIfNeeded(signal);
+  try {
+    const response = await fetch(url, { signal, cache: "no-store" });
+    if (!response.ok) throw apiError(label, response.status, response.statusText);
+    return await response.json() as T;
+  } catch (error) {
+    if (error instanceof Error && error.name === "AbortError") throw error;
+    const payload = await fetchStaticYear(year);
+    abortIfNeeded(signal);
+    return select(payload);
+  }
+}
 
 // Human-readable error for API failures. 404 means the backend is not
 // reachable at this deployment (frontend-only deploy with no Flask backend).
@@ -14,9 +68,13 @@ function apiError(label: string, status: number, statusText: string): Error {
 }
 
 export async function fetchRegionsGeoJSON(year: number, signal?: AbortSignal) {
-  const res = await fetch(`${BASE}/regions/${year}`, { signal, cache: "no-store" });
-  if (!res.ok) throw apiError("Regions data unavailable", res.status, res.statusText);
-  return res.json();
+  return requestWithFallback(
+    `${BASE}/regions/${year}`,
+    "Regions data unavailable",
+    year,
+    (payload) => payload.regions,
+    signal,
+  );
 }
 
 export async function fetchRecommendation(
@@ -24,16 +82,21 @@ export async function fetchRecommendation(
   significance: string,
   signal?: AbortSignal
 ) {
-  const res = await fetch(
+  return requestWithFallback(
     `${BASE}/recommend?year=${year}&significance=${significance}`,
-    { signal, cache: "no-store" }
+    "Recommendation unavailable",
+    year,
+    (payload) => payload.recommendations[significance] ?? payload.recommendations.other,
+    signal,
   );
-  if (!res.ok) throw apiError("Recommendation unavailable", res.status, res.statusText);
-  return res.json();
 }
 
 export async function fetchYearReport(year: number, signal?: AbortSignal) {
-  const res = await fetch(`${BASE}/vintage/${year}/report`, { signal, cache: "no-store" });
-  if (!res.ok) throw apiError("Vintage report unavailable", res.status, res.statusText);
-  return res.json();
+  return requestWithFallback(
+    `${BASE}/vintage/${year}/report`,
+    "Vintage report unavailable",
+    year,
+    (payload) => payload.report,
+    signal,
+  );
 }

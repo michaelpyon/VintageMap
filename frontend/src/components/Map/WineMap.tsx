@@ -19,7 +19,7 @@ interface RegionPopupData {
 }
 
 const TILE_URL =
-  "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png";
+  "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png";
 const TILE_ATTR =
   '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>';
 
@@ -48,15 +48,6 @@ function tierLabel(tier: string): string {
     no_data: "No Data",
   };
   return labels[tier] || tier;
-}
-
-function stars(score: number): string {
-  if (score >= 90) return "★★★★★";
-  if (score >= 80) return "★★★★";
-  if (score >= 70) return "★★★";
-  if (score >= 60) return "★★";
-  if (score > 0) return "★";
-  return "";
 }
 
 /** Compute centroid of a GeoJSON polygon ring */
@@ -106,11 +97,11 @@ function FitWorld({ trigger }: { trigger: number | null }) {
 /** Human label for drinking window values */
 function drinkingWindowText(dw: string): string {
   const map: Record<string, string> = {
-    young:     "🟢 Drink Now: Still Young",
-    at_peak:   "⭐ At Peak: Best Time to Drink",
-    mature:    "🍂 Mature: Still Enjoyable",
-    past_peak: "⚠️ Past Peak",
-    cellaring: "🕐 Needs More Cellaring",
+    young:     "Drink now: still young",
+    at_peak:   "At peak: best time to drink",
+    mature:    "Mature: still enjoyable",
+    past_peak: "Past peak",
+    cellaring: "Needs more cellaring",
   };
   return map[dw] || dw.replace(/_/g, " ");
 }
@@ -124,9 +115,9 @@ function RegionMarkers({
 }) {
   return (
     <>
-      {geojson.features.map((feature) => {
+      {geojson.features.map((feature, index) => {
         const props = (feature.properties || {}) as Record<string, unknown>;
-        const key = (props.region_key as string) || Math.random().toString();
+        const key = (props.region_key as string) || `region-${index}`;
         const score = (props.score as number) || 0;
         const tier = (props.quality_tier as string) || "no_data";
         const name =
@@ -164,7 +155,7 @@ function RegionMarkers({
                 )}
                 {score > 0 && (
                   <div className="wp-tier">
-                    {stars(score)} {tierLabel(tier)}
+                    {tierLabel(tier)}
                   </div>
                 )}
                 {drinkingWindow && (
@@ -266,7 +257,7 @@ export default function WineMap({ geojson, year }: Props) {
       )}
       {geojson && year && (
         <div className="map-hint">
-          🍾 Click a region or bottle marker to see vintage details
+          Select a region or bottle marker for vintage details
         </div>
       )}
 
@@ -287,7 +278,7 @@ export default function WineMap({ geojson, year }: Props) {
             </span>
           )}
           {popup.wineStyle && <span className="rip-style">{popup.wineStyle}</span>}
-          <span className="rip-tier">{stars(popup.score)} {tierLabel(popup.tier)}</span>
+          <span className="rip-tier">{tierLabel(popup.tier)}</span>
         </div>
       )}
 

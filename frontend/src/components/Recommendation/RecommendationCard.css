@@ -205,8 +205,17 @@
 
 .alt-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 1rem;
+}
+
+.alt-grid > :nth-child(1) { grid-column: span 5; }
+.alt-grid > :nth-child(2) { grid-column: span 4; }
+.alt-grid > :nth-child(3) { grid-column: span 3; }
+
+@media (max-width: 760px) {
+  .alt-grid { grid-template-columns: 1fr; }
+  .alt-grid > :nth-child(n) { grid-column: span 1; }
 }
 
 /* ── Vintage Year Badge ──────────────────────────── */

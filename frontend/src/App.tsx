@@ -35,26 +35,26 @@ function isSaved(saved: SavedVintage[], year: number, region: string): boolean {
 }
 
 // ── Surprise Me ─────────────────────────────────────
-const GREAT_VINTAGES = [1945, 1961, 1966, 1970, 1975, 1978, 1982, 1985, 1989, 1990, 1996, 2000, 2005, 2009, 2010, 2012, 2015, 2016, 2019, 2020];
+const GREAT_VINTAGES = [1970, 1975, 1978, 1982, 1985, 1989, 1990, 1996, 2000, 2005, 2009, 2010, 2012, 2015, 2016, 2019, 2020];
 
 // Wine type categories for color coding
 type WineType = "red" | "white" | "rosé" | "sparkling";
 
 const FEATURED_REGIONS: {
   name: string;
-  flag: string;
+  code: string;
   style: string;
   country: string;
   score: number;
   type: WineType;
   bestYear: number;
 }[] = [
-  { name: "Bordeaux", flag: "🇫🇷", style: "Cabernet Blend", country: "France", score: 96, type: "red", bestYear: 2016 },
-  { name: "Burgundy", flag: "🇫🇷", style: "Pinot Noir", country: "France", score: 98, type: "red", bestYear: 2010 },
-  { name: "Champagne", flag: "🇫🇷", style: "Sparkling Blend", country: "France", score: 97, type: "sparkling", bestYear: 2008 },
-  { name: "Napa Valley", flag: "🇺🇸", style: "Cabernet Sauvignon", country: "USA", score: 95, type: "red", bestYear: 2019 },
-  { name: "Mosel", flag: "🇩🇪", style: "Riesling", country: "Germany", score: 94, type: "white", bestYear: 2019 },
-  { name: "Tuscany", flag: "🇮🇹", style: "Sangiovese", country: "Italy", score: 94, type: "red", bestYear: 2010 },
+  { name: "Bordeaux", code: "FR", style: "Cabernet Blend", country: "France", score: 96, type: "red", bestYear: 2016 },
+  { name: "Burgundy", code: "FR", style: "Pinot Noir", country: "France", score: 98, type: "red", bestYear: 2010 },
+  { name: "Champagne", code: "FR", style: "Sparkling Blend", country: "France", score: 97, type: "sparkling", bestYear: 2008 },
+  { name: "Napa Valley", code: "US", style: "Cabernet Sauvignon", country: "USA", score: 95, type: "red", bestYear: 2019 },
+  { name: "Mosel", code: "DE", style: "Riesling", country: "Germany", score: 94, type: "white", bestYear: 2019 },
+  { name: "Tuscany", code: "IT", style: "Sangiovese", country: "Italy", score: 94, type: "red", bestYear: 2010 },
 ];
 
 const SUGGESTED_VINTAGES = [
@@ -122,7 +122,7 @@ function App() {
   // Scroll to map when data loads
   useEffect(() => {
     if (geojson) {
-      document.getElementById("map-section")?.scrollIntoView({ behavior: "smooth" });
+      document.getElementById("result-section")?.scrollIntoView({ behavior: "smooth" });
     }
   }, [geojson]);
 
@@ -176,47 +176,62 @@ function App() {
   return (
     <div className="app">
       <header className="hero">
-        <div className="hero-content">
-          <div className="hero-badge stagger-in" style={{"--stagger": "0ms"} as React.CSSProperties}>Wine Vintage Explorer</div>
-          <h1 className="hero-title stagger-in" style={{"--stagger": "80ms"} as React.CSSProperties}>VintageMap</h1>
-          <p className="hero-subtitle stagger-in" style={{"--stagger": "160ms"} as React.CSSProperties}>
-            Every great wine tells the story of its year. Enter a date that
-            matters to you, and we'll find the perfect vintage.
-          </p>
-          <div className="suggested-vintages stagger-in" style={{"--stagger": "240ms"} as React.CSSProperties}>
-            {SUGGESTED_VINTAGES.map((v) => (
+        <div className="hero-shell">
+          <div className="hero-content">
+            <div className="hero-badge stagger-in" style={{"--stagger": "0ms"} as React.CSSProperties}>VintageMap</div>
+            <h1 className="hero-title stagger-in" style={{"--stagger": "80ms"} as React.CSSProperties}>What was your year like?</h1>
+            <p className="hero-subtitle stagger-in" style={{"--stagger": "160ms"} as React.CSSProperties}>
+              Enter a birth year, a wedding year, any year that matters. See the wine world's verdict.
+            </p>
+            <div className="stagger-in" style={{"--stagger": "240ms"} as React.CSSProperties}>
+              <DateInput ref={dateInputRef} onSubmit={handleSubmit} loading={loading} />
+            </div>
+            <div className="hero-secondary stagger-in" style={{"--stagger": "320ms"} as React.CSSProperties}>
               <button
-                key={v.year}
-                className="vintage-pill"
-                onClick={() => handleSubmit(v.year, "other")}
+                type="button"
+                className="surprise-btn"
+                onClick={handleSurprise}
+                disabled={loading}
               >
-                <span className="vintage-pill-label">{v.label}</span>
-                <span className="vintage-pill-hint">{v.hint}</span>
+                Surprise me
               </button>
-            ))}
+              <span>20 regions, curated through February 2026</span>
+            </div>
           </div>
-          <div className="stagger-in" style={{"--stagger": "320ms"} as React.CSSProperties}>
-            <DateInput ref={dateInputRef} onSubmit={handleSubmit} loading={loading} />
-          </div>
-          <button
-            type="button"
-            className="surprise-btn stagger-in"
-            style={{"--stagger": "400ms"} as React.CSSProperties}
-            onClick={handleSurprise}
-            disabled={loading}
-            title="Try a random great vintage year"
-          >
-            Surprise me
-          </button>
+          <aside className="hero-aside stagger-in" style={{"--stagger": "160ms"} as React.CSSProperties} aria-label="Example vintage verdict">
+            <span className="hero-example-label">A year, mapped</span>
+            <strong className="hero-example-year">1991</strong>
+            <p>Frost hit Bordeaux. Northern Rhône held its nerve.</p>
+            <div className="hero-quality-ramp" aria-label="Vintage quality from difficult to outstanding">
+              <span>Difficult</span>
+              <div className="hero-ramp-bar" />
+              <span>Outstanding</span>
+            </div>
+          </aside>
         </div>
         <div className="hero-divider">
           <span className="hero-divider-ornament"></span>
         </div>
       </header>
 
+      <section className="quick-vintages" aria-label="Suggested vintages">
+        <div className="suggested-vintages">
+          {SUGGESTED_VINTAGES.map((v) => (
+            <button
+              key={v.year}
+              className="vintage-pill"
+              onClick={() => handleSubmit(v.year, "other")}
+            >
+              <span className="vintage-pill-label">{v.label}</span>
+              <span className="vintage-pill-hint">{v.hint}</span>
+            </button>
+          ))}
+        </div>
+      </section>
+
       {error && (
         <div className="error-banner">
-          <p>⚠ {error}</p>
+          <p>{error}</p>
           {error.includes("backend is not available") && (
             <p className="error-banner-help">
               VintageMap is open source. Run the Flask API and React frontend
@@ -237,17 +252,26 @@ function App() {
       {/* Results, side by side map plus info when active, placeholder when idle */}
       {(geojson || loading) ? (
         <div className="results-layout">
+          <div id="result-section" className="result-masthead">
+            <span className="result-wordmark">VintageMap</span>
+            <strong className="result-year">{activeYear}</strong>
+            <p className="result-verdict">
+              {yearReport?.best_pick
+                ? `${yearReport.best_pick.display_name} led at ${yearReport.best_pick.score}. ${yearReport.strugglers[0]?.display_name ?? "No major region"} faced the hardest conditions.`
+                : loading ? "Reading the year's harvest record." : "A year in wine, mapped."}
+            </p>
+            <span className="result-url">vintage-map.vercel.app</span>
+          </div>
           {/* Left: Map */}
           <div className="results-left">
             {geojson ? (
               <section
-                id="map-section"
                 className={`map-section`}
               >
                 <WineMap geojson={geojson} year={activeYear} />
               </section>
             ) : (
-              <section id="map-section" className="map-section skeleton-map">
+              <section className="map-section skeleton-map">
                 <div className="skeleton-map-inner" />
               </section>
             )}
@@ -425,7 +449,7 @@ function App() {
                   aria-label={`Explore ${r.name} ${r.bestYear} vintage`}
                 >
                   <div className="fr-header">
-                    <span className="fr-flag">{r.flag}</span>
+                    <span className="fr-flag">{r.code}</span>
                     <div className={`fr-score-wrap wine-score-${r.type}`}>
                       <span className="fr-score-num">{r.score}</span>
                       <span className="fr-score-denom">/100</span>
@@ -483,7 +507,7 @@ function App() {
         <div className="footer-ornament">---</div>
         <p>
           VintageMap, wine vintage data sourced from public reviews and
-          expert consensus. Boundaries are approximate.
+          expert consensus. Boundaries are approximate. Scores curated February 2026.
         </p>
       </footer>
     </div>

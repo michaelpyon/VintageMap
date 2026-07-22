@@ -1,5 +1,14 @@
 # VintageMap, Audience Pass Suggestions
 
+## AAA relaunch update, 2026-07-22
+
+The dead production API blocker described below is resolved in HEAD. The Vite
+client now falls back to 54 static year snapshots generated from the same
+curated backend data and service logic. Shared links, maps, harvest reports,
+and recommendations work on the existing Vercel host without Railway. The
+older notes remain below as historical context; their deploy-blocker wording
+is superseded by this update.
+
 Last refreshed 2026-05-30. Builds on the prior pass, which fixed the cryptic
 fetch error and shipped honest error copy, OG card, and metadata. This pass
 confirms data honesty in HEAD, flags the still-pending deploy, and lands one
